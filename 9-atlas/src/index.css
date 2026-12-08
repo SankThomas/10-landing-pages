@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --color-ink: #172a28;
+  --color-paper: #f2f0e8;
+  --color-sage: #dce1d7;
+  --color-rust: #f26535;
+  --color-moss: #173432;
+  --color-mist: #e9e8dd;
+}
+
+@layer base {
+  :root {
+    font-size: 16px;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply m-0 bg-paper text-ink font-sans antialiased;
+  }
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-rust;
+  }
+  .display-title {
+    @apply font-display text-5xl font-bold uppercase leading-[0.88] tracking-[-0.025em] sm:text-6xl lg:text-7xl;
+  }
+  .section-title {
+    @apply font-display text-4xl font-bold uppercase leading-[0.92] tracking-[-0.02em] sm:text-5xl;
+  }
+  .body-copy {
+    @apply text-sm leading-[1.55] text-ink/75;
+  }
+  .outline-button {
+    @apply inline-flex items-center gap-2 border border-ink px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.12em] transition hover:bg-ink hover:text-paper;
+  }
+  .solid-button {
+    @apply inline-flex items-center gap-2 bg-rust px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#d9532a] hover:shadow-lg hover:shadow-rust/20;
+  }
+  .rule {
+    @apply border-t border-ink/15;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  animation: rise 700ms ease-out both;
+}
+.reveal-delay {
+  animation-delay: 150ms;
+}
+
+::selection {
+  background: #f26535;
+  color: white;
+}
