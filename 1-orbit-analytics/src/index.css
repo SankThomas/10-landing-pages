@@ -1,0 +1,404 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #19191f;
+  --color-muted: #686873;
+  --color-lilac: #eeeaff;
+  --color-violet: #6544e8;
+  --color-paper: #fafafd;
+  --color-line: #e8e7ee;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply m-0 bg-paper text-ink font-sans antialiased;
+  }
+  button,
+  input {
+    font-family: inherit;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tighter leading-none;
+  }
+  .container {
+    @apply min-h-screen overflow-hidden mx-auto;
+  }
+  .section-wrap {
+    @apply mx-auto w-full max-w-325 px-5 sm:px-8;
+  }
+  .header {
+    @apply sticky top-0 z-40 flex h-17 items-center justify-between border-b border-line/70 bg-paper/90 px-5 backdrop-blur-md sm:px-8;
+  }
+  .desktop-nav {
+    @apply hidden items-center gap-7 md:flex;
+  }
+  .desktop-nav button,
+  .text-button {
+    @apply border-0 bg-transparent text-sm font-semibold text-muted transition-colors hover:text-violet;
+  }
+  .header-actions {
+    @apply flex items-center gap-4;
+  }
+  .button {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold transition duration-200 hover:-translate-y-0.5;
+  }
+  .button-primary {
+    @apply bg-violet text-white shadow-[0_8px_18px_rgba(101,68,232,0.18)] hover:bg-[#5635d6] hover:shadow-[0_10px_22px_rgba(101,68,232,0.25)];
+  }
+  .button-outline {
+    @apply border border-[#c9c8d1] bg-transparent text-ink hover:border-violet hover:text-violet;
+  }
+  .header-cta {
+    @apply hidden sm:inline-flex;
+  }
+  .menu-button {
+    @apply flex border-0 bg-transparent p-1 text-ink md:hidden;
+  }
+  .mobile-menu {
+    @apply fixed inset-x-0 top-17 z-30 flex flex-col border-b border-line bg-paper px-5 py-3 shadow-xl md:hidden;
+  }
+  .mobile-menu button {
+    @apply border-0 border-b border-line bg-transparent py-3 text-left text-sm font-semibold text-ink last:border-0;
+  }
+  .hero {
+    @apply flex flex-col items-center pb-16 pt-24 text-center sm:pt-30;
+  }
+  .eyebrow,
+  .section-kicker {
+    @apply text-sm font-extrabold uppercase text-violet;
+  }
+  .hero h1 {
+    @apply m-0 mt-5 max-w-200 text-3xl font-extrabold sm:text-[80px];
+  }
+  h1 span,
+  h2 span,
+  h3 span {
+    @apply text-muted;
+  }
+  .hero-copy {
+    @apply mt-5 max-w-135 text-base text-muted sm:text-lg;
+  }
+  .hero-actions {
+    @apply mt-7 flex flex-col gap-3 sm:flex-row;
+  }
+  .hero-note {
+    @apply mt-4 flex items-center gap-1.5 text-base text-muted;
+  }
+  .dashboard-card {
+    @apply mt-13 w-full max-w-270 overflow-hidden rounded-lg border border-line bg-white text-left shadow-[0_22px_50px_rgba(36,32,76,0.1)];
+  }
+  .proof-strip {
+    @apply grid grid-cols-2 gap-8 border-y border-line py-12 sm:grid-cols-4;
+  }
+  .proof-strip div {
+    @apply flex flex-col;
+  }
+  .proof-strip span {
+    @apply text-sm font-extrabold text-violet;
+  }
+  .proof-strip strong {
+    @apply mt-4 text-lg font-extrabold;
+  }
+  .proof-strip p {
+    @apply mt-1 text-base text-muted;
+  }
+  .journey,
+  .shorter,
+  .pricing,
+  .faq {
+    @apply py-20 sm:py-28;
+  }
+  .section-heading-row {
+    @apply mt-5 flex flex-col justify-between gap-5 sm:flex-row sm:items-end;
+  }
+  h2 {
+    @apply m-0 text-4xl font-extrabold sm:text-5xl;
+  }
+  .section-heading-row p,
+  .pricing-intro > p {
+    @apply max-w-65 text-sm text-muted;
+  }
+  .feature-grid {
+    @apply mt-14 grid gap-10 border-t border-line pt-7 sm:grid-cols-3 sm:gap-8;
+  }
+  .feature-icon {
+    @apply mb-7 flex size-9 items-center justify-center rounded-full bg-lilac text-violet;
+  }
+  .feature h3,
+  .step h3 {
+    @apply m-0 text-sm font-extrabold;
+  }
+  .feature p,
+  .step p {
+    @apply mt-3 text-sm text-muted;
+  }
+  .growth-band {
+    @apply bg-lilac;
+  }
+  .growth-layout {
+    @apply grid items-center gap-12 py-18 sm:grid-cols-[.8fr_1.2fr] sm:py-24;
+  }
+  .growth-layout h2 {
+    @apply mt-5;
+  }
+  .growth-layout p {
+    @apply mt-5 max-w-80 text-sm text-muted;
+  }
+  .growth-layout .button {
+    @apply mt-5;
+  }
+  .funnel-card {
+    @apply rounded-lg bg-white p-5 shadow-[0_15px_40px_rgba(101,68,232,0.12)] sm:p-7;
+  }
+  .funnel-header small,
+  .funnel-header span {
+    @apply block text-sm text-muted;
+  }
+  .funnel-header b {
+    @apply mt-1 block text-sm;
+  }
+  .funnel-step {
+    @apply mt-6;
+  }
+  .funnel-step > div:first-child {
+    @apply flex justify-between text-base;
+  }
+  .funnel-step b {
+    @apply font-normal text-muted;
+  }
+  .funnel-bar {
+    @apply mt-2 h-2 rounded-full bg-[#f0eefb];
+  }
+  .funnel-bar i {
+    @apply block h-full rounded-full bg-violet;
+  }
+  .shorter h2 {
+    @apply mt-5;
+  }
+  .steps-grid {
+    @apply mt-12 grid gap-3 sm:grid-cols-3;
+  }
+  .step {
+    @apply rounded border border-line p-5 transition hover:-translate-y-1 hover:border-violet/40 hover:shadow-lg;
+  }
+  .step > span {
+    @apply text-sm font-bold text-violet;
+  }
+  .step h3 {
+    @apply mt-9;
+  }
+  .signal-row {
+    @apply mt-22 grid gap-8 border-t border-line pt-8 sm:grid-cols-2;
+  }
+  .signal-row h3 {
+    @apply mt-4 text-2xl font-extrabold;
+  }
+  .signal-row p {
+    @apply mt-3 max-w-70 text-base text-muted;
+  }
+  .chip-cloud {
+    @apply flex flex-wrap content-start gap-2;
+  }
+  .chip-cloud span {
+    @apply inline-flex items-center gap-1 rounded border border-line bg-white px-3 py-2 text-sm font-semibold text-muted;
+  }
+  .chip-cloud svg {
+    @apply text-violet;
+  }
+  .trust-band {
+    @apply bg-[#202027] text-white;
+  }
+  .trust-inner {
+    @apply grid gap-8 py-14 sm:grid-cols-2 sm:items-center;
+  }
+  .light {
+    @apply text-[#bdb1ff];
+  }
+  .trust-inner h2 {
+    @apply mt-4 text-3xl;
+  }
+  .trust-inner h2 span {
+    @apply text-white/55;
+  }
+  .trust-list {
+    @apply flex flex-col gap-3 text-base text-white/70;
+  }
+  .trust-list p {
+    @apply m-0 flex items-center gap-2;
+  }
+  .trust-list svg {
+    @apply text-[#bdb1ff];
+  }
+  .pricing {
+    @apply border-b border-line;
+  }
+  .pricing-intro {
+    @apply flex flex-col justify-between gap-5 sm:flex-row sm:items-end;
+  }
+  .pricing-intro h2 {
+    @apply mt-5;
+  }
+  .billing-toggle {
+    @apply mt-7 flex w-fit gap-1 rounded-md border border-line bg-white p-1;
+  }
+  .billing-toggle button {
+    @apply rounded px-3 py-2 text-base font-semibold text-muted;
+  }
+  .billing-toggle button.active {
+    @apply bg-ink text-white;
+  }
+  .billing-toggle b {
+    @apply ml-1 font-bold text-[#bdb1ff];
+  }
+  .plans {
+    @apply mt-5 grid gap-3 sm:grid-cols-3;
+  }
+  .plan {
+    @apply flex flex-col rounded border border-line bg-white p-5 transition hover:-translate-y-1 hover:shadow-xl;
+  }
+  .plan.featured {
+    @apply border-violet bg-lilac;
+  }
+  .plan-top {
+    @apply flex items-start justify-between;
+  }
+  .plan strong {
+    @apply mt-3 block text-3xl font-extrabold;
+  }
+  .plan-top small {
+    @apply ml-1 text-sm text-muted;
+  }
+  .plan p {
+    @apply min-h-10 mt-4 text-base text-muted;
+  }
+  .popular {
+    @apply rounded-full bg-violet px-2 py-1 text-sm font-bold text-white;
+  }
+  .plan ul {
+    @apply my-5 flex flex-1 flex-col gap-3 border-t border-line pt-5 pl-0 text-base text-muted;
+  }
+  .plan li {
+    @apply flex list-none items-center gap-2;
+  }
+  .plan li svg {
+    @apply shrink-0 text-violet;
+  }
+  .plan .button {
+    @apply w-full;
+  }
+  .faq {
+    @apply grid gap-12 sm:grid-cols-[.7fr_1.3fr];
+  }
+  .faq h2 {
+    @apply mt-5;
+  }
+  .faq > div:first-child p {
+    @apply mt-4 text-base text-muted;
+  }
+  .faq-list {
+    @apply divide-y divide-line border-t border-line;
+  }
+  .faq-item button {
+    @apply flex w-full items-center justify-between gap-5 border-0 bg-transparent py-5 text-left text-sm font-bold;
+  }
+  .faq-item button svg {
+    @apply shrink-0 text-violet;
+  }
+  .faq-item p {
+    @apply -mt-1 pb-5 pr-7 text-base text-muted;
+  }
+  .final-cta {
+    @apply flex flex-col items-center bg-lilac px-5 py-20 text-center;
+  }
+  .final-cta h2 {
+    @apply mt-5;
+  }
+  .final-cta p {
+    @apply mt-4 text-sm text-muted;
+  }
+  .final-cta .button {
+    @apply mt-6;
+  }
+  .footer {
+    @apply flex flex-col justify-between gap-12 py-14 sm:flex-row;
+  }
+  .footer-brand p {
+    @apply mt-4 text-sm text-muted;
+  }
+  .footer-brand small {
+    @apply mt-14 block text-sm text-muted;
+  }
+  .footer-links {
+    @apply grid grid-cols-3 gap-6;
+  }
+  .footer-links div {
+    @apply flex flex-col gap-3;
+  }
+  .footer-links b {
+    @apply mb-1 text-sm font-extrabold text-violet;
+  }
+  .footer-links button {
+    @apply border-0 bg-transparent p-0 text-left text-sm text-muted transition hover:text-ink;
+  }
+  .dialog-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-5 backdrop-blur-sm;
+  }
+  .dialog {
+    @apply relative w-full max-w-100 rounded-xl bg-white p-7 shadow-2xl sm:p-9;
+  }
+  .dialog-close {
+    @apply absolute right-4 top-4 border-0 bg-transparent p-1 text-muted hover:text-ink;
+  }
+  .dialog h2 {
+    @apply mt-5 text-3xl;
+  }
+  .dialog-copy {
+    @apply mt-3 text-sm text-muted;
+  }
+  .dialog form {
+    @apply mt-6 flex flex-col gap-2;
+  }
+  .dialog label {
+    @apply text-base font-bold;
+  }
+  .dialog input {
+    @apply rounded-md border border-line px-3 py-3 text-sm outline-none transition focus:border-violet focus:ring-2 focus:ring-violet/10;
+  }
+  .dialog form .button {
+    @apply mt-2;
+  }
+  .dialog > small {
+    @apply mt-4 block text-sm text-muted;
+  }
+  .success-state {
+    @apply flex flex-col items-center py-8 text-center;
+  }
+  .success-icon {
+    @apply flex size-12 items-center justify-center rounded-full bg-lilac text-violet;
+  }
+  .success-state h2 {
+    @apply mt-5 text-2xl;
+  }
+  .success-state p {
+    @apply mt-3 text-sm text-muted;
+  }
+  .success-state .button {
+    @apply mt-6;
+  }
+}
