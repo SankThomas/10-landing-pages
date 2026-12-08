@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export default function Hero({
   scrollTo,
@@ -24,7 +24,7 @@ export default function Hero({
           className="button button-dark mt-8"
           onClick={() => scrollTo("shop")}
         >
-          Find your daily coffee <ArrowRight size={15} />
+          Find your daily coffee <ArrowUpRight size={15} />
         </button>
         <p className="microcopy">Roasted in small batches in Bristol, UK.</p>
       </div>

@@ -1,27 +1,26 @@
-import { rituals } from "../data";
+import { recipes } from "../data";
 
 export default function Journal() {
   return (
-    <section id="journal" className="section section-light rituals-section">
+    <section id="journal" className="section section-light recipes-section">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">The everyday ritual</p>
-          <h2>Good brewing isn’t a secret.</h2>
+          <p className="eyebrow">Make something lovely</p>
+          <h2 className="lg:text-7xl">Good brewing isn’t a secret.</h2>
         </div>
         <p className="heading-note">
-          A few simple rituals, a little practice, and coffee that tastes like
-          you made it on purpose.
+          A few simple recipes. A little practice. Your own very good cup.
         </p>
       </div>
-      <div className="ritual-grid">
-        {rituals.map((ritual) => (
-          <article className="ritual-card" key={ritual.title}>
-            <div className="ritual-image image-frame">
-              <img src={ritual.image} alt={ritual.title} />
+      <div className="recipe-grid">
+        {recipes.map((recipe) => (
+          <article className="recipe-card" key={recipe.title}>
+            <div className="recipe-image image-frame">
+              <img src={recipe.image} alt={recipe.title} className="w-full" />
             </div>
-            <p className="eyebrow">01 · brew guide</p>
-            <h3>{ritual.title}</h3>
-            <p>{ritual.copy}</p>
+            <p className="eyebrow">{recipe.eyebrow}</p>
+            <h3 className='text-3xl lg:text-4xl'>{recipe.title}</h3>
+            <p className="text-base lg:text-lg">{recipe.copy}</p>
           </article>
         ))}
       </div>

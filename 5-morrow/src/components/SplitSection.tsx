@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 interface SplitSectionProps {
   setShowSubscribe: (open: boolean) => void;
@@ -13,57 +13,63 @@ export default function SplitSection({
     <>
       <section className="split-section section-tan">
         <div className="split-copy">
-          <p className="eyebrow">A little goes a long way</p>
+          <p className="eyebrow">A good thing, on repeat</p>
           <h2>
             Never meet
             <br />
             <em>an empty jar.</em>
           </h2>
-          <p>
-            Your perfect coffee, delivered on your rhythm. Choose your beans,
-            tell us how often, and let us take care of the rest.
+          <p className="text-base lg:text-lg">
+            Your favorite coffee, delivered on your rhythm. Choose your beans, tell us how often, and let us take care of the rest.
           </p>
+
+          <p className="text-sm">
+            Save 10% on every delivery · Pause or skip anytime
+            From £10.80 / 250 g · Freshly roasted to order
+          </p>
+
           <button
-            className="button button-dark"
+            className="button button-dark mt-8"
             onClick={() => setShowSubscribe(true)}
           >
-            Build your subscription <ArrowRight size={15} />
+            Build your subscription <ArrowUpRight size={15} />
           </button>
         </div>
         <div className="split-image image-frame">
           <img
-            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=88"
+            src="/subscription.png"
             alt="Fresh coffee beans and a handwritten note"
+            className="w-full"
           />
         </div>
       </section>
 
-      <section id="story" className="split-section story-section section-light">
-        <div className="split-image image-frame">
-          <img
-            src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1200&q=88"
-            alt="Coffee farmer holding fresh coffee cherries"
-          />
-        </div>
+      <section id="story" className="split-section section-light py-8">
         <div className="split-copy">
-          <p className="eyebrow">Better coffee starts here</p>
+          <p className="eyebrow">Better coffee starts long before us</p>
           <h2>
             Behind every bean,
             <br />
             <em>a whole world.</em>
           </h2>
-          <p>
-            We buy from importers who put producer relationships first, and
-            roast every coffee with care so its story can shine through.
+          <p className="text-base lg:text-lg">
+            We buy from importers who share producer stories, traceable lots, and clear pricing. We return to the coffees we love, building relationships one harvest at a time.
           </p>
           <p className="small-rule">
-            Small batch. Curious always.
-            <br />
-            Roasted in Philadelphia, 2024.
+            This season: Huila, Colombia <br />
+            Washed Caturra &middot; 1,650–1,900 m <br />
+            Notes of red apple, panela, and cocoa
           </p>
-          <button className="outline-button" onClick={() => scrollTo("visit")}>
-            Follow the coffee <ArrowRight size={14} />
+          <button className="outline-button justify-center" onClick={() => scrollTo("visit")}>
+            Follow the coffee <ArrowUpRight size={14} />
           </button>
+        </div>
+
+        <div className="split-image image-frame">
+          <img
+            src="/coffee-beans.png"
+            alt="Coffee farmer holding fresh coffee cherries"
+          />
         </div>
       </section>
     </>
