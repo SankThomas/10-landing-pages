@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f4eedf;
+    --color-cream: #f6eedd;
   --color-paper: #faf7ef;
   --color-tan: #e7d5b5;
   --color-rust: #a83e24;
@@ -113,7 +113,7 @@
     @apply min-h-100 md:min-h-145;
   }
   .button {
-    @apply inline-flex w-fit items-center gap-4 border-0 px-5 py-3 text-sm uppercase transition-colors;
+    @apply inline-flex w-fit items-center gap-4 border-0 px-5 py-3 text-sm transition-colors;
   }
   .button-dark {
     @apply bg-rust text-cream hover:bg-dark;
@@ -131,13 +131,13 @@
     @apply mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end;
   }
   .section-heading h2 {
-    @apply mt-3 text-3xl md:text-4xl;
+    @apply mt-3 text-3xl md:text-4xl lg:text-6xl;
   }
   .heading-note {
-    @apply max-w-70 text-sm text-muted;
+    @apply max-w-108 lg:text-lg text-muted;
   }
   .product-grid,
-  .ritual-grid {
+  .recipe-grid {
     @apply grid gap-6 md:grid-cols-3;
   }
   .product-image {
@@ -147,25 +147,22 @@
     @apply pt-4;
   }
   .product-meta h3,
-  .ritual-card h3 {
+  .recipe-card h3 {
     @apply mt-2 font-serif text-xl;
   }
   .product-meta > p:last-of-type,
-  .ritual-card > p:last-child {
+  .recipe-card > p:last-child {
     @apply mt-2 text-sm text-muted;
   }
-  .product-buy {
-    @apply mt-5 flex items-center justify-between border-t border-ink/15 pt-3 text-sm;
-  }
   .text-button {
-    @apply flex items-center gap-2 border-0 bg-transparent text-sm uppercase text-rust;
+    @apply flex items-center gap-2 border-0 bg-transparent text-rust;
   }
   .outline-button {
-    @apply mt-10 inline-flex items-center gap-4 border border-ink/30 bg-transparent px-5 py-3 text-sm uppercase transition-colors hover:border-rust hover:text-rust;
+    @apply mt-10 inline-flex items-center gap-4 border border-ink/30 bg-transparent px-5 py-3 transition-colors hover:border-rust hover:text-rust;
   }
   .split-section,
   .visit-section {
-    @apply grid grid-cols-1 md:grid-cols-2;
+    @apply grid grid-cols-1 md:grid-cols-2 items-center;
   }
   .section-tan {
     @apply bg-tan;
@@ -174,7 +171,7 @@
     @apply flex flex-col justify-center px-6 py-16 md:px-[12%] md:py-24;
   }
   .split-copy h2 {
-    @apply mt-5 text-4xl md:text-5xl;
+    @apply mt-5 text-4xl md:text-5xl lg:text-7xl;
   }
   .split-copy > p:not(.eyebrow):not(.small-rule) {
     @apply mt-6 max-w-95 text-sm text-muted;
@@ -183,16 +180,10 @@
     @apply min-h-90 md:min-h-125;
   }
   .small-rule {
-    @apply mt-6 border-t border-ink/15 pt-4 font-mono text-sm uppercase text-muted;
-  }
-  .story-section .split-copy {
-    @apply md:order-2;
-  }
-  .story-section .split-image {
-    @apply md:order-1;
+    @apply mt-6 border-t border-ink/15 pt-4 text-sm text-muted;
   }
   .dark-band {
-    @apply grid grid-cols-1 gap-8 bg-dark px-6 py-16 text-cream md:grid-cols-[1fr_1fr_1fr] md:px-12 md:py-20;
+    @apply grid grid-cols-1 gap-8 bg-dark px-6 py-16 text-cream md:grid-cols-[0.6fr_0.9fr] md:px-12 md:py-20;
   }
   .dark-band .eyebrow {
     @apply text-tan;
@@ -201,16 +192,13 @@
     @apply text-4xl md:text-5xl;
   }
   .dark-band-copy {
-    @apply max-w-80 text-sm text-cream/65;
+    @apply text-sm text-cream/65;
   }
   .dark-band-copy p + p {
     @apply mt-4;
   }
-  .ritual-image {
+  .recipe-image {
     @apply mb-4 aspect-[1.3];
-  }
-  .ritual-card > p:last-child {
-    @apply max-w-60;
   }
   .visit-section {
     @apply bg-tan;
@@ -234,7 +222,7 @@
     @apply mt-4 text-4xl;
   }
   .contact-section > div:last-child {
-    @apply max-w-90 self-end text-sm text-muted;
+    @apply self-end text-sm text-muted;
   }
   .closing-cta {
     @apply bg-rust px-6 py-20 text-center text-cream md:py-28;
@@ -246,7 +234,7 @@
     @apply mt-5 text-4xl md:text-6xl;
   }
   .site-footer {
-    @apply grid gap-8 border-t border-ink/15 bg-paper px-6 py-12 md:grid-cols-4 md:px-12;
+    @apply grid gap-8 border-t border-ink/15 bg-paper px-6 py-16 md:grid-cols-[1fr_0.5fr_0.5fr_0.5fr] md:px-12;
   }
   .site-footer > p {
     @apply max-w-45 text-sm text-muted;
