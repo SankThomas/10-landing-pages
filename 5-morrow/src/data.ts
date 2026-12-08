@@ -1,55 +1,60 @@
 export type Product = {
   name: string;
-  note: string;
+  location: string;
+  ingredients: string[],
+  description: string;
   price: string;
+  weight: string;
   image: string;
-  roast: string;
 };
 
 export const products: Product[] = [
   {
     name: "Daybreak",
-    note: "Chocolate, Caramel, Hazelnut",
-    price: "$18.00",
-    roast: "Medium roast",
-    image:
-      "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=900&q=85",
+    location: "Brazil + Colombia",
+    ingredients: ["Chocolate", "Caramel", "Hazelnut"],
+    description: "Our dependable, full-bodied house blend. Especially lovely with milk.",
+    price: "$12.00",
+    weight: "250 G",
+    image: "/daybreak.png"
   },
   {
     name: "A little brighter",
-    note: "Citrus, Stone Fruit, Honey",
+    location: "Ethiopia",
+    ingredients: ["Bergamot", "Apricot", "Honey"],
+    description: "A washed single origin with a clean, tea-like finish. Made for slow filter mornings.",
     price: "$20.00",
-    roast: "Light roast",
-    image:
-      "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85",
+    weight: "250 G",
+    image: "/apricot.png"
   },
   {
     name: "Easy does it",
-    note: "Cocoa, Brown Sugar, Almond",
+    location: "Colombia",
+    ingredients: ["Cocoa", "Red apple", "Toffee"],
+    description: "Sugarcane-process decaf. All the comfort of a good cup, at any hour.",
     price: "$19.00",
-    roast: "Medium roast",
-    image:
-      "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85",
+    weight: "250 G",
+    image: "/decaf.png"
   },
 ];
 
-export const rituals = [
+export const recipes = [
   {
     title: "The slow morning",
-    copy: "A little more time, a little more ritual.",
-    image:
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
+    eyebrow: "V60 / 3 minutes",
+    copy: "15 g coffee · 250 g water · Medium-fine grind. A bright, clear cup with a little room for ritual.",
+    image: "/slow-morning.png"
   },
   {
-    title: "The cafe for now",
-    copy: "A gathering place for good coffee and good people.",
-    image:
-      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85",
+    title: "The table for two",
+    eyebrow: "Cafetiere / 4 minutes",
+    copy: "30 g coffee · 500 g water · Coarse grind. Full-bodied, forgiving, and made for sharing.",
+    image: "/table-for-two.png"
   },
   {
     title: "The little pick-me-up",
-    copy: "Just what you need to make a good day better.",
-    image:
-      "https://images.unsplash.com/photo-1511081692775-05d0f180a065?auto=format&fit=crop&w=900&q=85",
+    eyebrow: "Espresso / 28 seconds",
+    copy: "18 g in · 36 g out · Fine grind. Start here, taste, and adjust until it makes you smile.",
+    image: "/pick-me-up.png"
   },
 ];
