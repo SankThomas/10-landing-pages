@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --color-ink: #2e332b;
+  --color-moss: #3a4034;
+  --color-sand: #ede9dc;
+  --color-paper: #f7f6f0;
+  --color-line: #d9d8cd;
+  --color-olive: #777a4d;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-sm uppercase text-olive;
+  }
+  .display-title {
+    @apply font-display text-5xl md:text-7xl lg:text-8xl;
+  }
+  .section-title {
+    @apply font-display text-4xl md:text-6xl;
+  }
+  .body-copy {
+    @apply text-sm text-ink/70;
+  }
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-olive px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-moss;
+  }
+  .button-light {
+    @apply inline-flex items-center justify-center gap-2 bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white;
+  }
+  .rule {
+    @apply border-t border-line;
+  }
+  .image-wrap {
+    @apply overflow-hidden;
+  }
+  .image-wrap img {
+    @apply h-full w-full object-cover transition-transform duration-700 ease-out;
+  }
+  .image-wrap:hover img {
+    @apply scale-105;
+  }
+}
