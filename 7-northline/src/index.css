@@ -1,0 +1,312 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --color-ink: #e8e9e4;
+  --color-paper: #151919;
+  --color-muted: #969b95;
+  --color-line: #333936;
+  --color-soft: #242a29;
+  --color-accent: #bdcdb8;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply m-0 bg-paper font-sans text-ink antialiased;
+  }
+  button {
+    @apply cursor-pointer border-0 bg-transparent text-inherit;
+    font-family: inherit;
+  }
+  img {
+    @apply block h-full w-full object-cover;
+  }
+}
+
+@layer components {
+  .container {
+    @apply min-h-screen overflow-hidden bg-paper;
+  }
+  .section-pad {
+    @apply mx-auto w-full max-w-330 px-5 py-16 md:px-10 md:py-24;
+  }
+  .header {
+    @apply fixed left-0 top-0 z-40 flex w-full items-center justify-between px-5 py-5 text-sm uppercase tracking-[.08em] md:px-10;
+  }
+  .header::before {
+    content: "";
+    @apply absolute inset-0 -z-10 bg-paper/90 backdrop-blur-md;
+  }
+  .wordmark {
+    @apply text-sm font-bold tracking-[-.02em];
+  }
+  .main-nav {
+    @apply absolute left-1/2 hidden -translate-x-1/2 gap-7 text-sm text-muted md:flex;
+  }
+  .main-nav button,
+  .footer-bottom button {
+    @apply transition-colors hover:text-ink;
+  }
+  .menu-toggle {
+    @apply ml-auto mr-4 md:hidden;
+  }
+  .main-nav-open {
+    @apply left-auto right-5 top-14 z-50 flex translate-x-0 flex-col gap-4 rounded-sm border border-line bg-paper p-5 text-ink shadow-2xl;
+  }
+  .header-cta {
+    @apply inline-flex items-center gap-2 bg-accent px-3 py-2 text-sm font-semibold uppercase tracking-[.06em] text-paper transition-all hover:bg-ink;
+  }
+  .eyebrow-row,
+  .caption-row,
+  .section-label {
+    @apply flex items-center justify-between font-mono text-sm uppercase tracking-[.08em] text-muted;
+  }
+  .hero {
+    @apply pt-28 md:pt-36;
+  }
+  .hero h1 {
+    @apply mb-8 mt-5 text-[clamp(3rem,9vw,8.5rem)] font-medium leading-[.9] tracking-[-.07em];
+  }
+  .image-frame {
+    @apply relative overflow-hidden bg-soft;
+  }
+  .image-frame img {
+    @apply transition-transform duration-700;
+  }
+  .image-frame:hover img {
+    @apply scale-105;
+  }
+  .hero-image {
+    @apply aspect-[1.35] md:aspect-[2.15];
+  }
+  .caption-row {
+    @apply mt-3 text-ink;
+  }
+  .caption-row span {
+    @apply text-muted;
+  }
+  .caption-row p {
+    @apply inline-flex items-center gap-1;
+  }
+  .ruled-section {
+    @apply border-t border-line;
+  }
+  .intro {
+    @apply grid gap-8 md:grid-cols-[1fr_2.4fr];
+  }
+  .intro-copy {
+    @apply grid gap-8 md:grid-cols-[1.4fr_1fr];
+  }
+  h2 {
+    @apply m-0 text-[clamp(2rem,4vw,4.5rem)] font-medium leading-[.98] tracking-[-.055em];
+  }
+  .intro-copy p,
+  .band-intro p,
+  .studio-copy p,
+  .manifesto p,
+  .footer-action p {
+    @apply max-w-90 text-sm leading-[1.55] text-muted;
+  }
+  .section-heading {
+    @apply mb-10 flex flex-col justify-between gap-7 md:flex-row md:items-end;
+  }
+  .section-heading h2 {
+    @apply mt-3 text-3xl md:text-5xl;
+  }
+  .filter-group {
+    @apply flex flex-wrap gap-2 font-mono text-sm uppercase text-muted;
+  }
+  .filter-group button {
+    @apply border-b border-transparent pb-1 transition-colors hover:text-ink;
+  }
+  .filter-group .filter-active {
+    @apply border-accent text-accent;
+  }
+  .project-grid {
+    @apply grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-20;
+  }
+  .project-0 {
+    @apply md:col-span-2;
+  }
+  .project-0 .project-image {
+    @apply aspect-[1.5] md:aspect-[2.2];
+  }
+  .project-1 .project-image,
+  .project-2 .project-image {
+    @apply aspect-[1.2];
+  }
+  .project-card {
+    @apply cursor-pointer;
+  }
+  .project-meta {
+    @apply mt-4 flex justify-between gap-5;
+  }
+  .project-meta h3 {
+    @apply m-0 text-base font-medium;
+  }
+  .project-meta p {
+    @apply mt-2 max-w-75 text-sm leading-relaxed text-muted;
+  }
+  .project-details {
+    @apply flex shrink-0 flex-col items-end gap-1 font-mono text-[8px] uppercase text-muted;
+  }
+  .project-open {
+    @apply absolute right-4 top-4 flex size-9 items-center justify-center rounded-full bg-paper/80 opacity-0 backdrop-blur-sm transition-opacity;
+  }
+  .project-card:hover .project-open {
+    @apply opacity-100;
+  }
+  .dark-band {
+    @apply grid gap-12 bg-soft md:grid-cols-[.9fr_1.1fr] md:gap-24;
+  }
+  .band-intro h2 {
+    @apply mt-4;
+  }
+  .band-intro p {
+    @apply mt-7;
+  }
+  .principles {
+    @apply border-t border-line;
+  }
+  .principle {
+    @apply grid grid-cols-[25px_1fr_15px] gap-3 border-b border-line py-5 text-sm;
+  }
+  .principle > span {
+    @apply font-mono text-sm text-muted;
+  }
+  .principle h3 {
+    @apply m-0 font-medium;
+  }
+  .principle p {
+    @apply mt-2 max-w-80 text-sm leading-relaxed text-muted;
+  }
+  .principle svg {
+    @apply text-muted;
+  }
+  .studio-feature {
+    @apply grid gap-10 md:grid-cols-[1.25fr_.75fr] md:items-center;
+  }
+  .studio-image {
+    @apply aspect-[1.3] md:aspect-[1.5];
+  }
+  .studio-copy {
+    @apply max-w-100;
+  }
+  .studio-copy h2 {
+    @apply mt-4;
+  }
+  .studio-copy p {
+    @apply my-7;
+  }
+  .text-button {
+    @apply inline-flex items-center gap-2 border-b border-muted pb-2 text-sm uppercase tracking-[.08em] transition-colors hover:border-accent hover:text-accent;
+  }
+  .manifesto {
+    @apply grid gap-8 md:grid-cols-[1fr_2.4fr];
+  }
+  .manifesto h2 {
+    @apply max-w-160;
+  }
+  .manifesto p {
+    @apply mt-7 max-w-110;
+  }
+  .manifesto .text-button {
+    @apply mt-5;
+  }
+  .one-idea {
+    @apply bg-soft;
+  }
+  .one-idea-grid {
+    @apply mt-10 grid gap-10 md:grid-cols-[.8fr_1.2fr];
+  }
+  .one-idea h2 {
+    @apply text-4xl md:text-6xl;
+  }
+  .table-list {
+    @apply border-t border-line;
+  }
+  .table-row {
+    @apply grid grid-cols-[1fr_1.4fr_15px] gap-5 border-b border-line py-4 text-sm;
+  }
+  .table-row span {
+    @apply text-muted;
+  }
+  .table-row small {
+    @apply text-muted;
+  }
+  .practice-list h2 {
+    @apply text-3xl md:text-5xl;
+  }
+  .news-row {
+    @apply grid w-full grid-cols-[30px_1fr_auto] items-center gap-3 border-b border-line py-4 text-left text-sm transition-colors hover:text-accent;
+  }
+  .news-row:first-of-type {
+    @apply border-t;
+  }
+  .news-row span,
+  .news-row small {
+    @apply font-mono text-sm text-muted;
+  }
+  .news-row small {
+    @apply flex items-center gap-2;
+  }
+  .footer {
+    @apply pb-8;
+  }
+  .footer-main {
+    @apply mt-10 grid gap-10 md:grid-cols-[1fr_1fr];
+  }
+  .footer-main h2 {
+    @apply text-[clamp(3.5rem,8vw,8rem)];
+  }
+  .footer-action {
+    @apply self-end md:pb-2;
+  }
+  .footer-action p {
+    @apply mb-6;
+  }
+  .footer-bottom {
+    @apply mt-20 flex flex-wrap items-center gap-5 border-t border-line pt-5 font-mono text-sm uppercase text-muted;
+  }
+  .footer-bottom strong {
+    @apply mr-auto text-ink;
+  }
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-paper/80 p-5 backdrop-blur-md;
+  }
+  .project-modal {
+    @apply relative w-full max-w-190 overflow-hidden bg-soft;
+  }
+  .project-modal > img {
+    @apply aspect-[1.5] max-h-[65vh];
+  }
+  .modal-close {
+    @apply absolute right-4 top-4 z-10 flex size-9 items-center justify-center rounded-full bg-paper/80;
+  }
+  .modal-content {
+    @apply grid gap-6 p-6 md:grid-cols-2 md:p-10;
+  }
+  .modal-content h2 {
+    @apply mt-3 text-3xl;
+  }
+  .modal-content p {
+    @apply max-w-75 text-sm leading-relaxed text-muted;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-cta {
+    @apply hidden;
+  }
+  .desktop-only {
+    @apply hidden;
+  }
+}
