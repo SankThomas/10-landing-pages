@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
@@ -12,7 +12,6 @@ import SplitSection from "./components/SplitSection";
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -37,8 +36,6 @@ export default function App() {
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
         scrollTo={scrollTo}
-        cartCount={cartCount}
-        setCartCount={setCartCount}
       />
       <Hero scrollTo={scrollTo} />
 
@@ -47,18 +44,20 @@ export default function App() {
       <SplitSection setShowSubscribe={setShowSubscribe} scrollTo={scrollTo} />
 
       <section className="dark-band">
-        <p className="eyebrow">A little closer. A lot more care.</p>
-        <h2>
-          Let the coffee
-          <br />
-          <em>be itself.</em>
-        </h2>
+        <div>
+          <p className="eyebrow">A little closer. A lot more care.</p>
+          <h2 className="lg:text-7xl">
+            Let the coffee
+            <br />
+            be itself.
+          </h2>
+        </div>
+        
         <div className="dark-band-copy">
-          <p>
-            Every coffee has something to say. We’re just trying to get out—not
-            cover it up.
+          <p className="text-base lg:text-lg xl:text-xl">
+            Every coffee has something to say. We roast to bring it out—not cover it up. Small batches, daily tasting, and enough curiosity to keep getting better.
           </p>
-          <p>
+          <p className="text-base lg:text-lg">
             Small batches, daily tasting, and enough curiosity to keep getting
             better.
           </p>
@@ -72,27 +71,23 @@ export default function App() {
       <section className="section section-light contact-section">
         <div>
           <p className="eyebrow">
+            Good things are better shared
+          </p>
+          <h2 className="lg:text-7xl">
             Coffee for your
             <br />
             kind of place.
-          </p>
-          <h2>
-            Good coffee,
-            <br />
-            <em>wherever you are.</em>
           </h2>
         </div>
         <div>
-          <p>
-            Opening a cafe? Feeding a studio? We help good people serve great
-            coffee—with training, equipment, and a whole lotta care on the other
-            end of the line.
+          <p className="text-base lg:text-lg xl:text-xl mb-8">
+            Opening a café? Feeding a studio? We help good people serve great coffee—with training, equipment advice, and a reliable roast on the other end of the phone.
           </p>
           <button
             className="button button-dark"
             onClick={() => setShowSubscribe(true)}
           >
-            Let’s talk coffee <ArrowRight size={15} />
+            Let’s talk wholesale <ArrowUpRight size={15} />
           </button>
         </div>
       </section>
