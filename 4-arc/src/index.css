@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-dark: #151716;
+  --color-green: #d7fa52;
+  --color-green-hover: #abc841;
+  --color-light-green: #252a26;
+  --color-text: #f2f3eb;
+}
+
+img {
+  max-width: 100%;
+}
+
+@layer components {
+  * {
+    font-family: "Inter", sans-serif;
+  }
+
+  body {
+    @apply bg-dark;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: bold;
+    @apply text-text uppercase;
+  }
+
+  h2 {
+    @apply text-6xl;
+  }
+
+  p,
+  small {
+    line-height: 1.6;
+    @apply text-text/70;
+  }
+
+  .hero {
+    background: url("/hero.png") no-repeat center/cover;
+    height: calc(100vh - 1px);
+  }
+
+  .max-width {
+    @apply container mx-auto;
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    @apply uppercase text-green text-sm inline-block;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  .btn-green {
+    @apply bg-green py-4 px-8 text-dark text-sm font-semibold transition hover:bg-green-hover;
+  }
+}
